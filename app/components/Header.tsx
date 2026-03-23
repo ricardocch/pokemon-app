@@ -2,6 +2,7 @@
 import SearchIcon from '@mui/icons-material/Search'
 import AddCircleIcon from '@mui/icons-material/AddCircle'
 import CameraAltIcon from '@mui/icons-material/CameraAlt'
+import Link from 'next/link';
 
 const Header = () => {
     return (
@@ -26,10 +27,12 @@ const Header = () => {
                     </div>
                     {/* Create Button */}
                     <div>
-                        <button className="bg-accent hover:bg-yellow-400 text-primary font-bold py-2 px-6 rounded-lg transition-colors flex items-center gap-2">
-                            <AddCircleIcon className="text-lg" />
-                            <span className="hidden sm:inline">Create Pokémon</span>
-                        </button>
+                        <Link href="/create">
+                            <button className="bg-accent hover:bg-yellow-400 text-primary font-bold py-2 px-6 rounded-lg transition-colors flex items-center gap-2">
+                                <AddCircleIcon className="text-lg" />
+                                <span className="hidden sm:inline">Create Pokémon</span>
+                            </button>
+                        </Link>
                     </div>
                 </div>
                 {/* Mobile Search Bar (only visible on mobile) */}
