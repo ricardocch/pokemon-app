@@ -1,8 +1,13 @@
 import React from 'react'
 import AccountTreeIcon from '@mui/icons-material/AccountTree'
 import DoubleArrowIcon from '@mui/icons-material/DoubleArrow'
+import { EvolutionChain } from '@/app/types/Pokemon';
 
-const Evolution = () => {
+interface EvolutionProps {
+    evolutionChain: EvolutionChain | undefined;
+}
+
+const Evolution = ({ evolutionChain }: EvolutionProps) => {
     return (
         <section>
             <div className="flex items-center gap-2 mb-6">
