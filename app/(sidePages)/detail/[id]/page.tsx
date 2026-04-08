@@ -1,6 +1,7 @@
 'use client';
 import { Pokemon } from "@/app/types/Pokemon";
 import Evolution from "@/app/ui/detail/Evolution";
+
 import Hero from "@/app/ui/detail/Hero";
 import Stats from "@/app/ui/detail/Stats";
 import { useQuery } from "@tanstack/react-query";
@@ -15,10 +16,10 @@ export default  function Detail(props: { params: Promise<{ id: string }> }) {
     let data: Pokemon = await res.json();
     const speciesRes = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${id}`);
     const speciesData = await speciesRes.json();
-    const EvolutionRes = await fetch(`https://pokeapi.co/api/v2/evolution-chain/${id}`);
-    const evolutionData = await EvolutionRes.json();
+
     data.desc = speciesData.flavor_text_entries;
-    data.evolution_chain = evolutionData;
+    data.evolution_chain = speciesData.evolution_chain ? await fetch(speciesData.evolution_chain.url).then(res => res.json()) : undefined;
+
     return data;
   }
   const { data, error, isLoading } = useQuery({
@@ -49,6 +50,8 @@ export default  function Detail(props: { params: Promise<{ id: string }> }) {
       {/* Evolution & Info Grid */}
         <Evolution 
           evolutionChain={data?.evolution_chain}
+          currentPokemonImage={data?.sprites.front_default}
+          currentPokemonName={data?.name}
         />
     </main>
   );

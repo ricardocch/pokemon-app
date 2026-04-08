@@ -1,3 +1,4 @@
+import { formatIIntToFloat } from '@/app/utilities/util';
 import React from 'react'
 interface HeroProps {
     name: string;
@@ -11,7 +12,7 @@ interface HeroProps {
 const Hero = ({ name, id, types, image, weight, height, description }: HeroProps) => {
     return (
         <div className="relative flex flex-col md:flex-row gap-8 items-center mb-12">
-            <div className="relative w-full md:w-1/2 aspect-square bg-gradient-to-br from-primary/5 to-primary/20 rounded-3xl overflow-hidden flex items-center justify-center">
+            <div className="relative w-full md:w-1/2 aspect-square bg-linear-to-br from-primary/5 to-primary/20 rounded-3xl overflow-hidden flex items-center justify-center">
                 <img alt={name} className="w-4/5 h-4/5 object-contain z-10" data-alt={`Detailed 3D illustration of ${name} breathing fire`} src={image} />
             </div>
             <div className="w-full md:w-1/2 space-y-4 text-center md:text-left">
@@ -32,11 +33,11 @@ const Hero = ({ name, id, types, image, weight, height, description }: HeroProps
                 <div className="grid grid-cols-2 gap-4 pt-4">
                     <div className="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-primary/5 shadow-sm">
                         <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1">Height</p>
-                        <p className="text-xl font-bold">{height} m</p>
+                        <p className="text-xl font-bold">{formatIIntToFloat(height)} m</p>
                     </div>
                     <div className="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-primary/5 shadow-sm">
                         <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1">Weight</p>
-                        <p className="text-xl font-bold">{weight} kg</p>
+                        <p className="text-xl font-bold">{formatIIntToFloat(weight)} kg</p>
                     </div>
                 </div>
             </div>

@@ -5,6 +5,7 @@ import { Suspense, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { PokemonAPI } from "./types/PokemonAPI";
 import { Pokemon } from "./types/Pokemon";
+import { getPokemons } from "./lib/actions";
 
 
 
@@ -13,25 +14,11 @@ export default function Home() {
   const [totalPages, setTotalPages] = useState(0)
 
 
-  const getPokemons = async (page: number = 1) => {
-    const limit = 20;
-    const offset = (page - 1) * limit;
-    const res = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offset}`);
-    const data: PokemonAPI = await res.json();
-    setTotalPages(Math.ceil(data.count / limit));
-    const pokemonsWithDetails: Pokemon[] = await Promise.all(
-      data.results.map(async (pokemon) => {
-        const res = await fetch(pokemon.url);
-        const details = await res.json();
-        return details;
-      })
-    );
-    return pokemonsWithDetails;
-  }
 
-  const onPageChange = (page: number) => {
+
+  const onPageChange = async (page: number) => {
     setCurrentPage(page);
-    getPokemons(page);
+    await getPokemons(page);
   }
 
 
@@ -39,7 +26,9 @@ export default function Home() {
   const { data, error, isLoading } = useQuery({
     queryKey: ['pokemons', currentPage],
     queryFn: async () => {
-      return getPokemons(currentPage);
+      const data = await getPokemons(currentPage);
+      setTotalPages(data.totalPages);
+      return data.pokemonsWithDetails;
     }
   })
 

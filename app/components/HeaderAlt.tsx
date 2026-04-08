@@ -14,12 +14,14 @@ const HeaderAlt = () => {
                 <button onClick={() => router.back()} className="p-2 hover:bg-primary/10 rounded-full transition-colors">
                     <ArrowBackIcon className="text-slate-900 dark:text-slate-100" fontSize="small" />
                 </button>
-                <div className="flex items-center gap-2">
-                    <div className="size-8 bg-primary rounded-full flex items-center justify-center text-white">
-                        <CameraAltIcon fontSize="small" />
+                <Link href="/" className="flex items-center gap-2">
+                    <div className="flex items-center gap-2">
+                        <div className="size-8 bg-primary rounded-full flex items-center justify-center text-white">
+                            <CameraAltIcon fontSize="small" />
+                        </div>
+                        <h2 className="text-xl font-bold tracking-tight">Pokédex</h2>
                     </div>
-                    <h2 className="text-xl font-bold tracking-tight">Pokédex</h2>
-                </div>
+                </Link>
             </div>
             <div className="flex gap-2">
                 <Link href="/create">
