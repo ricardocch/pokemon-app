@@ -1,58 +1,51 @@
-'use client';
-import { Pokemon } from "@/app/types/Pokemon";
+'use server'
+import { getPokemon, getPokemonImage } from "@/app/lib/actions";
 import Evolution from "@/app/ui/detail/Evolution";
-
 import Hero from "@/app/ui/detail/Hero";
 import Stats from "@/app/ui/detail/Stats";
-import { useQuery } from "@tanstack/react-query";
 
-export default  function Detail(props: { params: Promise<{ id: string }> }) {
+interface DetailProps {
+  params:  Promise<{ id: string }> ;
+}
 
+export default async function Detail({ params }: DetailProps) {
+  const data = await getPokemon((await params).id);
 
-  
-  const getPokemon = async (id: string) => {
+  const firstPokemonName = data.evolution_chain?.chain?.species?.name || '';
+  const secondPokemonName = data.evolution_chain?.chain?.evolves_to[0]?.species?.name || '';
+  const thirdPokemonName = data.evolution_chain?.chain?.evolves_to[0]?.evolves_to[0]?.species?.name || '';
 
-    const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
-    let data: Pokemon = await res.json();
-    const speciesRes = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${id}`);
-    const speciesData = await speciesRes.json();
-
-    data.desc = speciesData.flavor_text_entries;
-    data.evolution_chain = speciesData.evolution_chain ? await fetch(speciesData.evolution_chain.url).then(res => res.json()) : undefined;
-
-    return data;
-  }
-  const { data, error, isLoading } = useQuery({
-    queryKey: ['DetailPokemon', ],
-    queryFn: async () => {
-      const idPokemon = await props.params.then(params => params.id);
-      return getPokemon(idPokemon);
-    }
-  })
+  const [firstPokemonImage, secondPokemonImage, thirdPokemonImage] = await Promise.all([
+    getPokemonImage(firstPokemonName, data.name, data.sprites.front_default),
+    getPokemonImage(secondPokemonName, data.name, data.sprites.front_default),
+    getPokemonImage(thirdPokemonName, data.name, data.sprites.front_default),
+  ]);
 
   return (
-
     <main className="max-w-4xl mx-auto px-4 py-8">
       {/*-- Hero Section */}
-        <Hero
-          name={data?.name || ''}
-          id={data?.id || 0}
-          types={data?.types.map((t) => t.type.name) || []}
-          image={data?.sprites.front_default || ''}
-          weight={data?.weight || 0}
-          height={data?.height || 0}
-          description={data?.desc?.find((entry) => entry.language.name === 'es')?.flavor_text || ''}
-        />
+      <Hero
+        name={data?.name || ''}
+        id={data?.id || 0}
+        types={data?.types.map((t) => t.type.name) || []}
+        image={data?.sprites.front_default || ''}
+        weight={data?.weight || 0}
+        height={data?.height || 0}
+        description={
+          data?.desc?.find((entry) => entry.language.name === 'es')?.flavor_text || ''
+        }
+      />
       {/* Stats Section */}
-        <Stats 
-          stats={data?.stats || []}
-        />
+      <Stats stats={data?.stats || []} />
       {/* Evolution & Info Grid */}
-        <Evolution 
-          evolutionChain={data?.evolution_chain}
-          currentPokemonImage={data?.sprites.front_default}
-          currentPokemonName={data?.name}
-        />
+      <Evolution
+        evolutionChain={data?.evolution_chain}
+        currentPokemonImage={data?.sprites.front_default}
+        currentPokemonName={data?.name}
+        firstPokemonImage={firstPokemonImage}
+        secondPokemonImage={secondPokemonImage}
+        thirdPokemonImage={thirdPokemonImage}
+      />
     </main>
   );
 }

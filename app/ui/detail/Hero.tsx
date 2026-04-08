@@ -13,7 +13,7 @@ const Hero = ({ name, id, types, image, weight, height, description }: HeroProps
     return (
         <div className="relative flex flex-col md:flex-row gap-8 items-center mb-12">
             <div className="relative w-full md:w-1/2 aspect-square bg-linear-to-br from-primary/5 to-primary/20 rounded-3xl overflow-hidden flex items-center justify-center">
-                <img alt={name} className="w-4/5 h-4/5 object-contain z-10" data-alt={`Detailed 3D illustration of ${name} breathing fire`} src={image} />
+                <img alt={name} className="w-4/5 h-4/5 object-contain z-10" data-alt={`Detailed 3D illustration of ${name} breathing fire`} src={!image ? undefined : image} />
             </div>
             <div className="w-full md:w-1/2 space-y-4 text-center md:text-left">
                 <div className="flex flex-col md:flex-row md:items-baseline gap-2 justify-center md:justify-start">
